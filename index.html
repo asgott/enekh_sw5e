@@ -1,1 +1,33 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Enekh - Character Sheet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The sheet: image + overlay layer for all interactive elements -->
+  <main id="sheet">
+    <img id="sheet-bg" src="enekh_background.png" alt="Character sheet" draggable="false">
+
+    <div id="overlay">
+      <!-- Interactive elements will go here, positioned in % of the image.
+           Temporary test button (delete later): -->
+      <button class="hotspot" style="left: 10%; top: 5%; width: 15%; height: 3%;"
+              onclick="showRoll('Test Roll', '1d20 + 5 = 17')">
+        Test
+      </button>
+    </div>
+  </main>
+
+  <!-- Fixed roll display at the bottom of the screen -->
+  <div id="roll-display">
+    <span id="roll-name">Roll</span>
+    <span id="roll-result">&mdash;</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
