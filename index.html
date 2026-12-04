@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Enekh - Character Sheet</title>
+
+  <!-- Quantico font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,13 +18,22 @@
   <main id="sheet">
     <img id="sheet-bg" src="enekh_background.png" alt="Character sheet" draggable="false">
 
-    <div id="overlay">
-      <!-- Interactive elements will go here, positioned in % of the image.
-           Temporary test button (delete later): -->
-      <button class="hotspot" style="left: 10%; top: 5%; width: 15%; height: 3%;"
-              onclick="showRoll('Test Roll', '1d20 + 5 = 17')">
-        Test
-      </button>
+        <div id="overlay">
+
+      <!-- AC -->
+      <div class="value" id="ac-value" style="left: 44.8%; top: 2.25%; width: 10%; height: 3%;">16</div>
+      <button class="hotspot invisible toggle" id="ac-toggle" style="left: 44%; top: 6.5%; width: 12%; height: 2%;">+5</button>
+
+      <!-- HP -->
+      <button class="hotspot" id="hp-minus" style="left: 4.7%; top: 6.3%; width: 12%; height: 2%;">-1</button>
+      <div class="value" id="hp-value"      style="left: 12.8%; top: 2.6%; width: 10%; height: 3%;">39</div>
+      <button class="hotspot" id="hp-plus"  style="left: 19.2%; top: 6.3%; width: 12%; height: 2%;">+1</button>
+
+      <!-- Temporary HP -->
+      <button class="hotspot" id="thp-minus" style="left: 69%; top: 6.3%; width: 12%; height: 2%;">-1</button>
+      <div class="value" id="thp-value"      style="left: 77.1%; top: 2.6%; width: 10%; height: 3%;">-</div>
+      <button class="hotspot" id="thp-plus"  style="left: 83.5%; top: 6.3a%; width: 12%; height: 2%;">+1</button>
+
     </div>
   </main>
 
