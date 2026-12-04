@@ -1,1 +1,167 @@
-.
+/* ---------- Settings (edit these) ---------- */
+:root {
+  --font-main: 'Quantico', sans-serif;
+
+  /* Roller panel */
+  --roll-name-size: 0.9rem;      /* small label above the result */
+  --roll-result-size: 1.8rem;    /* the big result text */
+  --roll-panel-height: 70px;     /* minimum height of the panel */
+
+  /* Buttons / numbers on the sheet */
+  --hotspot-font-size: 0.8rem;
+
+  --accent: #c9a74a;
+
+    --value-font-size: 12cqw;       /* numbers on the sheet; scales with the sheet width */
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: #111;
+  font-family: var(--font-main);
+  overflow-x: hidden;          /* no horizontal scrolling */
+  touch-action: pan-y;         /* only vertical panning; blocks pinch and double-tap zoom */
+  overscroll-behavior-x: none;
+  -webkit-text-size-adjust: 100%;
+  user-select: none;           /* no accidental text/image selection */
+  -webkit-user-select: none;
+}
+
+/* Buttons and inputs don't inherit fonts by default, so force it */
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* ---------- Sheet ---------- */
+#sheet {
+  position: relative;          /* anchor for the overlay */
+  width: 100%;
+  max-width: 900px;            /* remove this line if you want it full width on desktop */
+  margin: 0 auto;
+  padding-bottom: 90px;        /* space so the roll bar never covers the sheet's bottom */
+}
+
+#sheet-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;        /* image itself can't be dragged or long-pressed */
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Overlay sits exactly on top of the image (not on the bottom padding) */
+#overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 90px);   /* must match the padding-bottom above */
+}
+
+/* ---------- Hotspots (interactive buttons) ---------- */
+.hotspot {
+  position: absolute;
+  background: none;  /* visible while you're aligning; make transparent later */
+  border: transparent;  /* visible while you're aligning; make transparent later */
+  color: transparent;
+  font-family: var(--font-main);
+  font-size: var(--hotspot-font-size);
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hotspot:active {
+  background: none;
+}
+
+/* ---------- Toggle buttons ---------- */
+.hotspot.toggle.active {
+  background: rgba(201, 167, 74, 0.35);   /* glow when on; change color or opacity, or set to transparent to hide */
+  box-shadow: 0 0 8px rgba(201, 167, 74, 0.8);
+}
+
+/* ---------- Displayed values (HP, etc.) ---------- */
+.value {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-main);
+  font-size: var(--value-font-size);
+  font-weight: bold;
+  background: none;  /* alignment aid; make transparent later */
+  pointer-events: none;                    /* taps pass through to the sheet */
+}
+
+/* ---------- Fixed roll display ---------- */
+#roll-display {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  min-height: var(--roll-panel-height);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: rgba(15, 15, 15, 0.95);
+  border-top: 2px solid var(--accent);
+  color: #fff;
+  text-align: center;
+  z-index: 1000;
+  font-family: var(--font-main);
+}
+
+#roll-name {
+  font-size: var(--roll-name-size);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+#roll-result {
+  font-size: var(--roll-result-size);
+  font-weight: bold;
+}
+
+.roll-detail {
+  color: #888;                 /* the gray; lower the number for darker, e.g. #666 */
+  font-weight: normal;         /* optional: remove this line to keep the math bold */
+  font-size: 0.7em;            /* optional: makes the math smaller than the main value */
+}
+
+/* ---------- Ammo boxes ---------- */
+:root {
+  --ammo-radius: 20%;          /* large boxes: 0% = square corners, 50% = fully round */
+  --ammo-small-radius: 20%;    /* small boxes */
+}
+
+.ammo {
+  position: absolute;
+  padding: 0;
+  border: none;
+  background: #fff;            /* default state: full */
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.15s;
+}
+
+.ammo.large { border-radius: var(--ammo-radius); }
+.ammo.small { border-radius: var(--ammo-small-radius); }
+
+.ammo.spent {
+  background: transparent;     /* clicked state: empty */
+}
